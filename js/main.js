@@ -135,6 +135,11 @@ function startPetals(){if(!petalTimer){petalTimer=setInterval(spawn,matchMedia("
 function stopPetals(){clearInterval(petalTimer);petalTimer=null;$("#petalBtn").classList.add("off")}
 $("#petalBtn").onclick=()=>petalTimer?stopPetals():startPetals();
 
+/* Mừng cưới: bấm nút mới hiện QR và số tài khoản */
+$("#giftBtn").onclick=()=>{const g=$("#gifts"),open=g.classList.toggle("open"),b=$("#giftBtn");
+  b.setAttribute("aria-expanded",open);b.textContent=open?"Ẩn thông tin mừng cưới":"🎁 Xem thông tin mừng cưới";
+  if(open)setTimeout(()=>g.scrollIntoView({behavior:"smooth",block:"nearest"}),80)};
+
 /* Toast + copy */
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("Đã sao chép ♡")}catch(e){toast("Không sao chép được — bạn chép tay giúp nhé")}}
