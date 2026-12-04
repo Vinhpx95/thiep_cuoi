@@ -331,4 +331,4 @@ h2.display,.heading p,.invite-text p,.host-lead{text-wrap:balance}
 .gcard{box-shadow:var(--shadow-sm)}
 .actionbar{width:min(420px,calc(100% - 24px))}
 @media (min-width:560px){.sheet{margin:28px auto;border-radius:28px}}
-.seal .half>span.stamp svg{width:34px;height:34px;fill:none;stroke:#ffe3ea;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1px 0 #7a1530)}
+.seal .half>span.stamp svg{width:34px;height:34px;fill:none;stroke:#ffe3ea;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;opacity:.45;filter:drop-shadow(0 1px 0 #7a153080)}
