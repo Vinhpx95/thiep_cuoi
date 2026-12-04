@@ -82,7 +82,7 @@ img{max-width:100%;display:block}
 .cover-front::before{content:"";position:absolute;inset:12px;border:1px solid #ffe3eaa0;border-radius:3px;pointer-events:none}
 .cover-front::after{content:"";position:absolute;top:0;bottom:0;right:0;width:5px;background:linear-gradient(#f6d7a8,#d9a86a,#f6d7a8);opacity:.9}
 .cover-front .cv-eyebrow{font-family:var(--display);font-size:min(20px,5vw);letter-spacing:.24em;text-transform:uppercase}
-.cover-front .cv-xi{font-family:"Noto Serif TC","Songti SC","SimSun",serif;font-weight:700;font-size:min(120px,28vw);line-height:1;color:#ffffff;opacity:.16}
+.cover-front .cv-xi{font-family:"Noto Serif TC","Songti SC","SimSun",serif;font-weight:700;font-size:min(120px,28vw);line-height:1;color:#fff;opacity:.97;text-shadow:0 2px 0 #b8335f66,0 8px 24px #8e1a3c55,0 -1px 0 #ffffffaa}
 .cover-front .cv-names{font-family:var(--script);font-size:min(30px,7vw);line-height:1.15}
 .cover-front .cv-names span{display:block}
 .cover-front .cv-names .hrt{width:.32em;height:.3em;margin:.05em 0}
@@ -331,3 +331,4 @@ h2.display,.heading p,.invite-text p,.host-lead{text-wrap:balance}
 .gcard{box-shadow:var(--shadow-sm)}
 .actionbar{width:min(420px,calc(100% - 24px))}
 @media (min-width:560px){.sheet{margin:28px auto;border-radius:28px}}
+.seal .half>span.stamp svg{width:34px;height:34px;fill:none;stroke:#ffe3ea;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1px 0 #7a1530)}
