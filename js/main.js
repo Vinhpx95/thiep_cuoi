@@ -64,8 +64,7 @@ const months=["Tháng 01","Tháng 02","Tháng 03","Tháng 04","Tháng 05","Thán
 $("#eventList").innerHTML=CONFIG.events.map(e=>{const ed=new Date(e.date+"T00:00:00");
   return `<article class="event reveal"><div class="top"><small>${e.sub}</small><h3>${e.name}</h3></div>
   <div class="body">
-  <div class="cal"><div class="side">${months[ed.getMonth()]}</div><div class="day">${pad(ed.getDate())}</div><div class="side">${ed.getFullYear()}</div></div>
-  <div class="time">${e.time}</div><div class="welcome">${e.welcome}</div><div class="lunar">${WEEKDAYS[ed.getDay()]} · ${lunarText(ed)}</div>
+  <div class="time">${e.time}</div><div class="ev-date">${WEEKDAYS[ed.getDay()]}, ${pad(ed.getDate())}/${pad(ed.getMonth()+1)}/${ed.getFullYear()}</div><div class="lunar">${lunarText(ed)}</div><div class="welcome">${e.welcome}</div>
   <div class="place"><b>${e.place}</b><span>${CONFIG[e.addrKey]}</span></div>
   <div class="acts"><a class="btn sm ghost" target="_blank" rel="noopener" href="${gcal(e)}">Lưu vào lịch</a></div></div></article>`}).join("");
 

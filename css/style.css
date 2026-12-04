@@ -158,7 +158,8 @@ section.sec{padding:76px 0;position:relative}
 .cal{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:20px}
 .cal .side{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);width:80px}
 .cal .day{font-family:var(--display);font-size:64px;color:var(--primary);line-height:1;padding:0 22px;border-inline:1px solid var(--border)}
-.event .time{font-family:var(--display);font-size:26px}
+.event .time{font-family:var(--display);font-size:42px;line-height:1.1;color:var(--primary)}
+.event .ev-date{font-family:var(--display);font-size:18px;margin-top:4px}
 .event .welcome{color:var(--muted);font-size:14px;margin-bottom:18px}
 .event .place{border-top:1px dashed var(--border);padding-top:18px;margin-top:4px}
 .event .place b{display:block;font-family:var(--display);font-weight:500;font-size:18px}
@@ -180,7 +181,7 @@ section.sec{padding:76px 0;position:relative}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
 .callegend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted)}
 .callegend span::before{content:"♡ ";color:var(--primary)}
-.lunar{font-family:var(--display);font-style:italic;color:var(--muted);font-size:14px;margin:-12px 0 16px}
+.lunar{font-family:var(--display);font-style:italic;color:var(--muted);font-size:14px;margin:2px 0 10px}
 @media all{.calgrid .dd{height:44px}.calgrid .dd.hl svg{width:40px;height:38px}}
 
 /* Countdown */

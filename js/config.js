@@ -17,9 +17,9 @@ window.CONFIG = {
   groomPlace: "Tư gia nhà trai",
   mainEvent: 1,   // sự kiện chính hiển thị ở khung "Thông tin chính"
   events: [
-    { name: "Tiệc thân mật", sub: "Tối hôm trước · Tại tư gia nhà trai",
+    { name: "Tiệc thân mật", sub: "Tối hôm trước",
       date: "2026-12-26", time: "16:00", welcome: "Kính mời dùng bữa cơm thân mật", place: "Tư gia nhà trai", addrKey: "groomAddr" },
-    { name: "Lễ Thành Hôn", sub: "Tiệc cưới · Tại tư gia nhà trai",
+    { name: "Lễ Thành Hôn", sub: "Tiệc cưới",
       date: "2026-12-27", time: "11:00", welcome: "Đón khách từ 10:00", place: "Tư gia nhà trai", addrKey: "groomAddr" }
   ],
 
