@@ -42,7 +42,7 @@ function lunarText(dt){const[l,m,y,lp]=solar2lunar(dt.getDate(),dt.getMonth()+1,
  const marked=new Set(cd.filter(x=>x.d.getFullYear()===Y&&x.d.getMonth()===M).map(x=>x.d.getDate()));
  const first=(new Date(Y,M,1).getDay()+6)%7,days=new Date(Y,M+1,0).getDate();
  const heart='<svg viewBox="0 0 48 44"><path d="M24 41S3 28 3 14.5C3 7.5 8.5 3 14.5 3c4.3 0 7.6 2.4 9.5 5.6C25.9 5.4 29.2 3 33.5 3 39.5 3 45 7.5 45 14.5 45 28 24 41 24 41z" fill="#fde6ee" stroke="var(--primary)" stroke-width="2.2" stroke-linejoin="round"/></svg>';
- let h=`<h3>Tháng ${pad(M+1)}<i>-</i>${Y}</h3><div class="calgrid">`+["T2","T3","T4","T5","T6","T7","CN"].map((t,i)=>`<div class="dh${i==6?" sun":""}">${t}</div>`).join("");
+ let h=`<h3>Tháng ${pad(M+1)}<i>·</i>${Y}</h3><div class="calgrid">`+["T2","T3","T4","T5","T6","T7","CN"].map((t,i)=>`<div class="dh${i==6?" sun":""}">${t}</div>`).join("");
  for(let i=0;i<first;i++)h+='<div class="dd"></div>';
  for(let d=1;d<=days;d++){const sun=(first+d-1)%7===6,hl=marked.has(d);h+=`<div class="dd${sun?" sun":""}${hl?" hl":""}">${hl?heart:""}<b>${d}</b></div>`}
  h+='</div><div class="callegend">'+cd.map(x=>`<span>${pad(x.d.getDate())}/${pad(x.d.getMonth()+1)} · ${x.label}</span>`).join("")+'</div>';
@@ -54,9 +54,7 @@ function gcal(e){const st=new Date(`${e.date}T${e.time}:00+07:00`),en=new Date(s
   const f=x=>x.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(`${e.name} · ${CONFIG.namesShort}`)+
     "&dates="+f(st)+"/"+f(en)+"&location="+encodeURIComponent(CONFIG[e.addrKey])+"&details="+encodeURIComponent("Thiệp mời nhà trai · "+CONFIG.namesShort)}
-(function(){const ed=new Date(MAIN.date+"T00:00:00");
-  $("#essWhen").textContent=`${MAIN.time} · ${WEEKDAYS[ed.getDay()]}, ${pad(ed.getDate())}/${pad(ed.getMonth()+1)}/${ed.getFullYear()}`;
-  $("#essLunar").textContent=`${lunarText(ed)} · ${MAIN.welcome}`;$("#essCal").href=gcal(MAIN)})();
+
 
 /* Thanh thao tác nhanh: hiện sau khi lướt qua phần đầu */
 const bar=$("#actionbar");let barOn=false,barTick=false;addEventListener("scroll",()=>{if(barTick)return;barTick=true;requestAnimationFrame(()=>{barTick=false;const on=scrollY>innerHeight*.6&&!document.body.classList.contains("locked");if(on!==barOn){barOn=on;bar.classList.toggle("show",on)}})},{passive:true});
@@ -72,7 +70,7 @@ $("#eventList").innerHTML=CONFIG.events.map(e=>{const ed=new Date(e.date+"T00:00
   <div class="acts"><a class="btn sm ghost" target="_blank" rel="noopener" href="${gcal(e)}">Lưu vào lịch</a></div></div></article>`}).join("");
 
 /* Gallery placeholders */
-const hs=[230,170,270,190,240,180,210,250,180,220];
+const hs=[220,170,190,230,180,200];
 $("#gal").innerHTML=hs.map((h,i)=>`<div class="g" data-i="${i}"><div class="photo" style="height:${h}px;background:linear-gradient(${120+i*25}deg,#fde2eb,#fbeee6)"><div><div class="mono" style="font-size:36px">♡</div><div class="hint">Ảnh ${pad(i+1)}</div></div></div></div>`).join("");
 $$("#gal .g").forEach(g=>g.onclick=()=>{$("#lbPhoto").innerHTML=g.querySelector(".photo").innerHTML;$("#lb").classList.add("open")});
 $("#lb").onclick=()=>$("#lb").classList.remove("open");
@@ -144,7 +142,7 @@ async function copy(t){try{await navigator.clipboard.writeText(t);toast("Đã sa
 $$("[data-copy]").forEach(b=>b.onclick=()=>copy(CONFIG[b.dataset.copy]));
 
 /* Gift toggle */
-$("#giftBtn").onclick=()=>{$("#gifts").classList.toggle("open")};
+
 
 /* RSVP */
 $$('input[name=att]').forEach(r=>r.onchange=()=>{const yes=$('input[name=att]:checked').value==="Có, tôi sẽ đến";$("#evField").style.display=$("#numField").style.display=yes?"":"none"});
@@ -157,8 +155,3 @@ $("#rsvpForm").onsubmit=e=>{e.preventDefault();
   $("#copyMsg").onclick=()=>copy(msg)};
 
 /* Wishes (hiển thị trên máy người xem) */
-$("#wishBtn").onclick=()=>{const t=$("#wishText").value.trim();if(!t){toast("Bạn viết vài dòng nhé ♡");return}
-  const el=document.createElement("div");el.textContent="💌 "+t;$("#wishes").prepend(el);$("#wishText").value="";
-  for(let i=0;i<14;i++)setTimeout(()=>{const h=document.createElement("i");h.textContent="♡";h.style.cssText=`position:fixed;left:${Math.random()*100}vw;bottom:-20px;color:#d0587e;font-size:${14+Math.random()*16}px;z-index:99;transition:3s ease-out;pointer-events:none;font-style:normal`;
-    document.body.appendChild(h);requestAnimationFrame(()=>{h.style.transform=`translateY(-${60+Math.random()*40}vh)`;h.style.opacity=0});setTimeout(()=>h.remove(),3200)},i*80);
-  toast("Đã gửi ngàn trái tim ♡")};

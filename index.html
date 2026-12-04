@@ -41,6 +41,7 @@
 
 <div id="petals"></div>
 
+<main class="sheet">
 <!-- ===================== HERO ===================== -->
 <header class="hero" id="top">
   <div class="shell hero-grid">
@@ -53,28 +54,12 @@
     <div class="reveal" style="position:relative">
       <div class="frame"><div class="photo"><div><div class="mono hy">囍</div><div class="hint">Ảnh demo · ảnh cưới chính</div></div></div></div>
       <div class="xi badge">囍</div>
-      <div class="caption">Two hearts · One home</div>
     </div>
   </div>
   <div class="scroll-cue"></div>
 </header>
 
 
-<!-- ===================== THÔNG TIN CHÍNH (UX: khách cần nhất) ===================== -->
-<section class="essentials" id="essentials">
-  <div class="shell">
-    <div class="ess reveal">
-      <div class="eyebrow ess-title"><span data-k="mainName"></span><span class="sub">Tại tư gia nhà trai</span></div>
-      <div class="ess-row"><div class="ess-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b id="essWhen"></b><span id="essLunar"></span></div></div>
-      <div class="ess-row"><div class="ess-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><b data-k="groomPlace"></b><span class="host-addr ess-addr" data-k="groomAddr"></span></div></div>
-      <div class="ess-acts">
-        <a class="btn" target="_blank" rel="noopener" data-map="groomAddr">Chỉ đường</a>
-        <a class="btn ghost" target="_blank" rel="noopener" id="essCal">Lưu vào lịch</a>
-      </div>
-      <a class="ess-rsvp" href="#rsvp">Xác nhận tham dự trước <b data-k="rsvpBy"></b> →</a>
-    </div>
-  </div>
-</section>
 
 <!-- ===================== INVITATION ===================== -->
 <section class="sec alt" id="invite">
@@ -99,9 +84,9 @@
     </div>
     <p class="host-lead reveal">Hân hạnh báo tin Lễ Thành Hôn của con chúng tôi</p>
     <div class="pair reveal">
-      <div class="pp"><div class="pp-role">Chú rể</div><div class="pp-name" data-k="groomFull"></div></div>
+      <div class="pp"><div class="pp-photo"><div class="photo"><div><div class="mono">V</div></div></div></div><div class="pp-role">Chú rể</div><div class="pp-name" data-k="groomFull"></div></div>
       <div class="pp-heart"><svg class="hrt" viewBox="0 0 24 22" aria-label="và"><path d="M12 20.3S2.2 14 2.2 7.6A4.9 4.9 0 0 1 12 5.4a4.9 4.9 0 0 1 9.8 2.2c0 6.4-9.8 12.7-9.8 12.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
-      <div class="pp"><div class="pp-role">Cô dâu</div><div class="pp-name" data-k="brideFull"></div></div>
+      <div class="pp"><div class="pp-photo"><div class="photo"><div><div class="mono">H</div></div></div></div><div class="pp-role">Cô dâu</div><div class="pp-name" data-k="brideFull"></div></div>
     </div>
     <div class="invite-text reveal">
       <div class="eyebrow">Trân trọng kính mời</div>
@@ -111,32 +96,6 @@
   </div>
 </section>
 
-<!-- ===================== COUPLE ===================== -->
-<section class="sec" id="couple">
-  <div class="shell">
-    <div class="heading reveal">
-      <div class="divider">✦</div>
-      <div class="eyebrow">Chúng mình</div>
-      <h2 class="display">Hai người, một hành trình</h2>
-      <p>Từ hai câu chuyện riêng, chúng mình đã tìm thấy một mái nhà chung.</p>
-    </div>
-    <div class="couple">
-      <div class="person reveal">
-        <div class="frame"><div class="photo"><div><div class="mono">V</div><div class="hint">Ảnh chú rể</div></div></div></div>
-        <div class="num">01</div><div class="role">Chú rể</div>
-        <h3 class="display" data-k="groomFull"></h3>
-        <p data-k="groomBio"></p>
-      </div>
-      <div class="person reveal">
-        <div class="frame"><div class="photo"><div><div class="mono">H</div><div class="hint">Ảnh cô dâu</div></div></div></div>
-        <div class="num">02</div><div class="role">Cô dâu</div>
-        <h3 class="display" data-k="brideFull"></h3>
-        <p data-k="brideBio"></p>
-      </div>
-    </div>
-    <div class="quote reveal">“Cùng nhau đi qua năm tháng, già đi cùng nhau”</div>
-  </div>
-</section>
 
 <!-- ===================== EVENTS ===================== -->
 <section class="sec alt" id="events">
@@ -149,6 +108,7 @@
     </div>
     <div class="events" id="eventList"></div>
     <div class="calwrap reveal" id="calendar"></div>
+    <div class="ev-acts reveal"><a class="btn" target="_blank" rel="noopener" data-map="groomAddr">Chỉ đường tới nhà trai</a><a class="btn ghost" href="#rsvp">Xác nhận tham dự</a></div>
   </div>
 </section>
 
@@ -156,7 +116,7 @@
 <section class="countdown">
   <div class="shell reveal">
     <div class="eyebrow">Cùng đếm ngược</div>
-    <h2 class="display">Đếm ngược ngày rước dâu về nhà</h2>
+    <h2 class="display">Đếm ngược ngày vui</h2>
     <div class="cd" id="cd">
       <div><b id="cdD">0</b><span>Ngày</span></div>
       <div><b id="cdH">0</b><span>Giờ</span></div>
@@ -208,8 +168,8 @@
     </form>
     <div class="rsvp done" id="rsvpDone">
       <div class="xi">♡</div>
-      <h3 class="display" style="font-size:26px;color:var(--primary);margin-top:14px">Cảm ơn bạn!</h3>
-      <p style="color:var(--muted)">Bạn sao chép lời hồi âm bên dưới và gửi cho chúng mình nhé:</p>
+      <h3 class="display" style="font-size:26px;color:var(--primary);margin-top:14px">Xin cảm ơn quý khách!</h3>
+      <p style="color:var(--muted)">Quý khách vui lòng sao chép lời hồi âm bên dưới và gửi qua Zalo cho gia đình:</p>
       <div class="msgbox" id="msgbox"></div>
       <button class="btn" id="copyMsg">Sao chép lời hồi âm</button>
       <div class="note" style="margin-top:14px">Zalo chú rể: <span data-k="groomPhone"></span></div>
@@ -224,19 +184,12 @@
       <div class="divider">✦</div>
       <div class="eyebrow">Gửi lời chúc</div>
       <h2 class="display">Hộp mừng cưới</h2>
-      <p>Tình cảm và lời chúc phúc của bạn là món quà trọn vẹn nhất. Bạn có thể gửi quà mừng từ xa tại đây.</p>
+      <p>Tình cảm và lời chúc phúc của quý khách là món quà trọn vẹn nhất. Nếu ở xa, quý khách có thể gửi quà mừng tại đây.</p>
     </div>
-    <div class="gift-intro reveal"><button class="btn" id="giftBtn">🎁 Xem thông tin mừng cưới chú rể</button></div>
-    <div class="gifts" id="gifts">
+    <div class="gifts open reveal" id="gifts">
       <div class="gcard"><h3>Mừng cưới chú rể</h3><div class="qr">Mã QR<br>chú rể</div>
         <div class="bank" data-k="groomBank"></div><div class="acc" data-k="groomAccName"></div><div class="no" data-k="groomAccNo"></div>
         <button class="btn sm ghost" data-copy="groomAccNo">Sao chép số tài khoản</button></div>
-    </div>
-    <div class="wish reveal">
-      <div class="eyebrow">✉️ Thư chúc mừng</div>
-      <textarea id="wishText" placeholder="Viết vài dòng chúc phúc cho cô dâu & chú rể..."></textarea>
-      <button class="btn" id="wishBtn">Gửi ngàn trái tim ♡</button>
-      <div class="wishes" id="wishes"></div>
     </div>
   </div>
 </section>
@@ -252,6 +205,7 @@
     <a href="#top">Về đầu trang ↑</a>
   </div>
 </footer>
+</main>
 
 <nav class="actionbar" id="actionbar" aria-label="Thao tác nhanh">
   <a target="_blank" rel="noopener" data-map="groomAddr"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Chỉ đường</span></a>
@@ -261,7 +215,7 @@
 <audio id="bgm" src="assets/audio/background.mp3" loop preload="none"></audio>
 <div class="float">
   <button id="musicBtn" class="music off" aria-label="Bật/tắt nhạc nền" title="Bật/tắt nhạc nền"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
-  <button id="petalBtn" title="Bật/tắt cánh hoa hồng rơi">🌹</button>
+  <button hidden id="petalBtn" title="Bật/tắt cánh hoa hồng rơi">🌹</button>
 </div>
 <div class="toast" id="toast"></div>
 
