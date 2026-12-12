@@ -1,6 +1,6 @@
 # Thiệp cưới online · Xuân Vinh & Thanh Hằng
 
-Thiệp mời nhà trai. Cấu trúc:
+Thiệp mời cưới, có 2 tab Nhà trai / Nhà gái cho phần thông tin tổ chức. Cấu trúc:
 
 - `index.html` – trang thiệp
 - `css/style.css` – giao diện
@@ -13,3 +13,11 @@ Xem trên GitHub Pages: `https://vinhpx95.github.io/thiep_cuoi/`
 Gửi đích danh khách: thêm tên vào cuối link, ví dụ `https://vinhpx95.github.io/thiep_cuoi/#Anh-Tuấn`.
 
 Xem thử trên máy: mở `index.html` bằng Chrome/Edge.
+
+## Link gửi khách
+
+- Khách nhà trai: `https://vinhpx95.github.io/thiep_cuoi/?nha=trai`
+- Khách nhà gái: `https://vinhpx95.github.io/thiep_cuoi/?nha=gai`
+- Kèm tên khách: `https://vinhpx95.github.io/thiep_cuoi/?nha=gai#Cô-Lan`
+
+Thông tin riêng từng bên (lịch trình, địa chỉ, Zalo, tài khoản) nằm trong `sides` của `js/config.js`.

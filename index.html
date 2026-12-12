@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Thiệp mời cưới Xuân Vinh & Thanh Hằng">
 <meta property="og:title" content="Thiệp mời cưới · Xuân Vinh & Thanh Hằng">
-<meta property="og:description" content="Trân trọng kính mời quý khách tới dự Lễ Thành Hôn tại tư gia nhà trai">
+<meta property="og:description" content="Trân trọng kính mời quý khách tới dự Lễ Thành Hôn của Xuân Vinh & Thanh Hằng">
 <meta property="og:type" content="website">
 <!-- <meta property="og:image" content="https://TEN-MIEN-CUA-BAN/assets/images/og-cover.jpg"> -->
 <meta name="theme-color" content="#d0587e">
-<title>Thiệp mời nhà trai · Xuân Vinh & Thanh Hằng</title>
+<title>Thiệp mời cưới · Xuân Vinh & Thanh Hằng</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2231%22%20fill%3D%22%23d0587e%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20font-size%3D%2238%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20font-family%3D%22Noto%20Serif%20TC%2CSimSun%2Cserif%22%20font-weight%3D%22700%22%3E%E5%9B%8D%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@
     <div class="reveal">
       <div class="eyebrow">Lễ Thành Hôn</div>
       <h1 class="display"><span data-k="groom"></span><span class="amp"><svg class="hrt" viewBox="0 0 24 22" aria-label="và"><path d="M12 20.3S2.2 14 2.2 7.6A4.9 4.9 0 0 1 12 5.4a4.9 4.9 0 0 1 9.8 2.2c0 6.4-9.8 12.7-9.8 12.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="second" data-k="bride"></span></h1>
-      <div class="hero-meta"><span data-k="weekday"></span><b data-k="dateDots"></b><span data-k="mainTime"></span></div>
+      <div class="hero-meta"><span data-k="weekday"></span><b data-k="dateDots"></b><span data-k="lunarShort"></span></div>
       <div class="tag">Chúng tôi về chung một nhà</div>
     </div>
     <div class="reveal" style="position:relative">
@@ -67,7 +67,7 @@
   <div class="shell">
     <div class="heading reveal">
       <div class="divider">✦</div>
-      <div class="eyebrow">Gia đình nhà trai</div>
+      <div class="eyebrow">Hai gia đình</div>
       <h2 class="display">Trân trọng báo tin</h2>
     </div>
     <div class="host reveal">
@@ -98,18 +98,52 @@
 </section>
 
 
+<!-- ===================== GALLERY ===================== -->
+<section class="sec alt" id="gallery">
+  <div class="shell">
+    <div class="heading reveal">
+      <div class="divider">✦</div>
+      <div class="eyebrow">Khoảnh khắc</div>
+      <h2 class="display">Album của chúng mình</h2>
+      <p>Mỗi khung hình là một mảnh nhỏ trong câu chuyện mà chúng mình luôn muốn nhớ.</p>
+    </div>
+    <div class="gallery reveal" id="gal"></div>
+  </div>
+</section>
+<div class="lightbox" id="lb"><button aria-label="Đóng">×</button><div class="photo" id="lbPhoto"></div></div>
+
+<!-- ===================== VÙNG RIÊNG TỪNG BÊN ===================== -->
+<div class="side-zone" id="sideZone">
+<section class="sec side-intro" id="sides">
+  <div class="shell">
+    <div class="heading reveal">
+      <div class="divider">✦</div>
+      <div class="eyebrow">Thông tin tổ chức</div>
+      <h2 class="display">Quý khách là khách mời bên nào?</h2>
+      <p>Chọn bên để xem đúng lịch trình, địa điểm, xác nhận tham dự và thông tin mừng cưới.</p>
+    </div>
+  </div>
+</section>
+<div class="side-switch" role="tablist" aria-label="Chọn nhà trai hoặc nhà gái">
+  <div class="seg" id="seg" data-side="trai">
+    <span class="thumb" aria-hidden="true"></span>
+    <button type="button" role="tab" data-side="trai" aria-selected="true">Nhà trai</button>
+    <button type="button" role="tab" data-side="gai" aria-selected="false">Nhà gái</button>
+  </div>
+</div>
+<div class="side-body" id="sideBody">
 <!-- ===================== EVENTS ===================== -->
 <section class="sec alt" id="events">
   <div class="shell">
     <div class="heading reveal">
       <div class="divider">✦</div>
       <div class="eyebrow">Ngày chung đôi</div>
-      <h2 class="display">Lịch trình tại nhà trai</h2>
+      <h2 class="display">Lịch trình tại <span data-s="who"></span></h2>
       <p>Sự hiện diện của quý khách là món quà quý giá nhất đối với gia đình chúng tôi.</p>
     </div>
     <div class="events" id="eventList"></div>
     <div class="calwrap reveal" id="calendar"></div>
-    <div class="ev-acts reveal"><a class="btn" target="_blank" rel="noopener" data-map="groomAddr">Chỉ đường tới nhà trai</a><a class="btn ghost" href="#rsvp">Xác nhận tham dự</a></div>
+    <div class="ev-acts reveal"><a class="btn" target="_blank" rel="noopener" data-smap>Chỉ đường tới <span data-s="who"></span></a><a class="btn ghost" href="#rsvp">Xác nhận tham dự</a></div>
   </div>
 </section>
 
@@ -124,23 +158,10 @@
       <div><b id="cdM">0</b><span>Phút</span></div>
       <div><b id="cdS">0</b><span>Giây</span></div>
     </div>
-    <div class="foot"><span data-k="dateDots"></span> · <span data-k="mainTime"></span> · Tư gia nhà trai</div>
+    <div class="foot"><span data-s="mainName"></span> · <span data-s="mainTime"></span> · <span data-s="mainDate"></span></div>
   </div>
 </section>
 
-<!-- ===================== GALLERY ===================== -->
-<section class="sec alt" id="gallery">
-  <div class="shell">
-    <div class="heading reveal">
-      <div class="divider">✦</div>
-      <div class="eyebrow">Khoảnh khắc</div>
-      <h2 class="display">Album của chúng mình</h2>
-      <p>Mỗi khung hình là một mảnh nhỏ trong câu chuyện mà chúng mình luôn muốn nhớ.</p>
-    </div>
-    <div class="gallery reveal" id="gal"></div>
-  </div>
-</section>
-<div class="lightbox" id="lb"><button aria-label="Đóng">×</button><div class="photo" id="lbPhoto"></div></div>
 
 <!-- ===================== RSVP ===================== -->
 <section class="sec" id="rsvp">
@@ -160,12 +181,12 @@
         </div>
       </div>
       <div class="field" id="evField"><label class="l" for="rEvent">Sự kiện tham dự</label>
-        <select id="rEvent"><option>Tiệc thân mật (tối hôm trước)</option><option selected>Lễ Thành Hôn</option><option>Cả hai</option></select></div>
+        <select id="rEvent"></select></div>
       <div class="field" id="numField"><label class="l" for="rNum">Số người tham dự</label>
         <select id="rNum"><option>1 người</option><option selected>2 người</option><option>3 người</option><option>4 người</option><option>5 người trở lên</option></select></div>
       <div class="field"><label class="l" for="rMsg">Lời nhắn (không bắt buộc)</label><textarea id="rMsg" rows="3" placeholder="Chúc hai cháu trăm năm hạnh phúc!"></textarea></div>
       <button class="btn" style="width:100%;justify-content:center">Gửi xác nhận ♡</button>
-      <div class="note">Sau khi bấm, lời hồi âm được soạn sẵn để quý khách sao chép và gửi qua Zalo cho gia đình nhà trai.</div>
+      <div class="note">Sau khi bấm, lời hồi âm được soạn sẵn để quý khách sao chép và gửi qua Zalo cho gia đình <span data-s="who"></span>.</div>
     </form>
     <div class="rsvp done" id="rsvpDone">
       <div class="xi">♡</div>
@@ -173,7 +194,7 @@
       <p style="color:var(--muted)">Quý khách vui lòng sao chép lời hồi âm bên dưới và gửi qua Zalo cho gia đình:</p>
       <div class="msgbox" id="msgbox"></div>
       <button class="btn" id="copyMsg">Sao chép lời hồi âm</button>
-      <div class="note" style="margin-top:14px">Zalo chú rể: <span data-k="groomPhone"></span></div>
+      <div class="note" style="margin-top:14px"><span data-s="contactLabel"></span>: <span data-s="phone"></span></div>
     </div>
   </div>
 </section>
@@ -189,9 +210,9 @@
     </div>
     <div class="gift-intro reveal"><button class="btn" id="giftBtn" aria-expanded="false" aria-controls="gifts">🎁 Xem thông tin mừng cưới</button></div>
     <div class="gifts" id="gifts">
-      <div class="gcard"><h3>Mừng cưới chú rể</h3><div class="qr">Mã QR<br>chú rể</div>
-        <div class="bank" data-k="groomBank"></div><div class="acc" data-k="groomAccName"></div><div class="no" data-k="groomAccNo"></div>
-        <button class="btn sm ghost" data-copy="groomAccNo">Sao chép số tài khoản</button></div>
+      <div class="gcard"><h3 data-s="giftTitle"></h3><div class="qr">Mã QR<br><span data-s="giftWho"></span></div>
+        <div class="bank" data-s="bank"></div><div class="acc" data-s="accName"></div><div class="no" data-s="accNo"></div>
+        <button class="btn sm ghost" id="copyAcc">Sao chép số tài khoản</button></div>
     </div>
   </div>
 </section>
@@ -201,16 +222,18 @@
   <div class="shell reveal">
     <div class="divider">✦</div>
     <div class="eyebrow">Rất hân hạnh được đón tiếp</div>
-    <h2 class="display">Hẹn gặp quý khách tại tư gia nhà trai</h2>
+    <h2 class="display">Hẹn gặp quý khách tại tư gia <span data-s="who"></span></h2>
     <div class="sig" data-k="namesShort"></div>
     <small>Trăm năm hạnh phúc<br><span data-k="dateDots"></span></small>
     <a href="#top">Về đầu trang ↑</a>
   </div>
 </footer>
+</div><!-- /side-body -->
+</div><!-- /side-zone -->
 </main>
 
 <nav class="actionbar" id="actionbar" aria-label="Thao tác nhanh">
-  <a target="_blank" rel="noopener" data-map="groomAddr"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Chỉ đường</span></a>
+  <a target="_blank" rel="noopener" data-smap><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Chỉ đường</span></a>
   <a href="#rsvp" class="main"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Xác nhận</span></a>
   <a href="#gift"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg><span>Mừng cưới</span></a>
 </nav>

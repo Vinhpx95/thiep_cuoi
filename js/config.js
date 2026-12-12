@@ -11,19 +11,31 @@ window.CONFIG = {
   brideFather: "Tạ Minh Tiến", brideMother: "Phí Thị Tuyến", brideAddr: "Ngọc Bài, Xã Kiều Phú, Tp. Hà Nội",
   groomFather: "Phạm Văn Quyết", groomMother: "Đỗ Thị Châm", groomAddr: "Tân Thịnh, TT. Kép, Tp. Bắc Ninh", groomMap: "https://goo.gl/maps/1FDgqYHNHwwGNDHS8",
 
-  brideBio: "Một cô gái dịu dàng, yêu những điều giản dị và luôn tin rằng hạnh phúc là được cùng nhau trưởng thành mỗi ngày.",
-  groomBio: "Một chàng trai điềm tĩnh, chân thành và may mắn tìm được người muốn cùng mình đi hết mọi hành trình.",
+  groomPlace: "Tư gia nhà trai", bridePlace: "Tư gia nhà gái",
 
-  groomPlace: "Tư gia nhà trai",
-  mainEvent: 1,   // sự kiện chính hiển thị ở khung "Thông tin chính"
-  events: [
-    { name: "Tiệc thân mật", sub: "Tối hôm trước",
-      date: "2026-12-26", time: "16:00", welcome: "Kính mời dùng bữa cơm thân mật", place: "Tư gia nhà trai", addrKey: "groomAddr" },
-    { name: "Lễ Thành Hôn", sub: "Tiệc cưới",
-      date: "2026-12-27", time: "11:00", welcome: "Đón khách từ 10:00", place: "Tư gia nhà trai", addrKey: "groomAddr" }
-  ],
-
-  calendarDays: [ {date:"2026-12-26", label:"Tiệc thân mật"}, {date:"2026-12-27", label:"Lễ Thành Hôn"} ],
+  /* Thông tin riêng từng bên (tab Nhà trai / Nhà gái) */
+  sides: {
+    trai: {
+      who: "nhà trai", place: "Tư gia nhà trai", addrKey: "groomAddr",
+      contactLabel: "Zalo chú rể", phoneKey: "groomPhone",
+      gift: { title: "Mừng cưới chú rể", who: "chú rể", bank: "groomBank", name: "groomAccName", no: "groomAccNo" },
+      main: 1,   // sự kiện chính (dùng cho đếm ngược)
+      events: [
+        { name: "Tiệc thân mật", sub: "Tối hôm trước", date: "2026-12-26", time: "16:00", welcome: "Kính mời dùng bữa cơm thân mật" },
+        { name: "Lễ Thành Hôn", sub: "Tiệc cưới", date: "2026-12-27", time: "11:00", welcome: "Đón khách từ 10:00" }
+      ]
+    },
+    gai: {
+      who: "nhà gái", place: "Tư gia nhà gái", addrKey: "brideAddr",
+      contactLabel: "Zalo cô dâu", phoneKey: "bridePhone",
+      gift: { title: "Mừng cưới cô dâu", who: "cô dâu", bank: "brideBank", name: "brideAccName", no: "brideAccNo" },
+      main: 1,
+      events: [
+        { name: "Tiệc thân mật", sub: "Tối hôm trước", date: "2026-12-26", time: "16:00", welcome: "Kính mời dùng bữa cơm thân mật" },
+        { name: "Lễ Vu Quy", sub: "Tiệc cưới", date: "2026-12-27", time: "08:00", welcome: "Đón khách từ 07:00" }
+      ]
+    }
+  },
 
   brideBank: "Ngân hàng …", brideAccName: "TA THI THANH HANG", brideAccNo: "…",
   groomBank: "Ngân hàng …", groomAccName: "PHAM XUAN VINH",   groomAccNo: "…",

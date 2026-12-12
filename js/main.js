@@ -5,7 +5,6 @@ const pad=n=>String(n).padStart(2,"0");
 CONFIG.dateDots=`${pad(d.getDate())} · ${pad(d.getMonth()+1)} · ${d.getFullYear()}`;
 CONFIG.namesShort=`${CONFIG.groom} & ${CONFIG.bride}`;
 CONFIG.dateSlash=`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
-const MAIN=CONFIG.events[CONFIG.mainEvent];CONFIG.mainTime=MAIN.time;CONFIG.mainName=MAIN.name;
 
 $$("[data-k]").forEach(el=>{const v=CONFIG[el.dataset.k]; if(v!=null) el.textContent=v;});
 const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -15,9 +14,10 @@ const HEART=`<svg class="hrt" viewBox="0 0 24 22" aria-label="và"><path d="M12 
 $$('[data-k="namesShort"]').forEach(el=>el.innerHTML=esc(CONFIG.groom)+' '+HEART+' '+esc(CONFIG.bride));
 const mapUrl=k=>CONFIG[k.replace("Addr","Map")]||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CONFIG[k]);
 $$("[data-map]").forEach(a=>a.href=mapUrl(a.dataset.map));
+const WD=["Chủ nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
 
 /* Guest name via #ten-khach  e.g. ...#Anh-Tuan */
-try{const h=decodeURIComponent(location.hash.slice(1)); if(h && !["top","essentials","invite","couple","events","gallery","rsvp","gift"].includes(h)){const g=h.replace(/-/g," ");$("#inviteGuest").textContent=g;}}catch(e){}
+try{const h=decodeURIComponent(location.hash.slice(1)); if(h && !["top","invite","events","gallery","rsvp","gift","sides","nha-trai","nha-gai"].includes(h)){const g=h.replace(/-/g," ");$("#inviteGuest").textContent=g;}}catch(e){}
 
 /* Âm lịch (thuật toán Hồ Ngọc Đức, múi giờ +7) */
 const INT=Math.floor,TZ=7;
@@ -37,8 +37,11 @@ const CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","
 const WEEKDAYS=["Chủ nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
 function lunarText(dt){const[l,m,y,lp]=solar2lunar(dt.getDate(),dt.getMonth()+1,dt.getFullYear());return `Nhằm ngày ${pad(l)} tháng ${pad(m)}${lp?" nhuận":""} năm ${CAN[(y+6)%10]} ${CHI[(y+8)%12]}`}
 
+CONFIG.lunarShort=(()=>{const[l,m]=solar2lunar(d.getDate(),d.getMonth()+1,d.getFullYear());return `${pad(l)}/${pad(m)} âm lịch`})();
+$$('[data-k="lunarShort"]').forEach(el=>el.textContent=CONFIG.lunarShort);
+
 /* Lịch tháng */
-(function(){const cd=CONFIG.calendarDays.map(x=>({...x,d:new Date(x.date+"T00:00:00")}));const base=new Date(CONFIG.weddingISO);const Y=base.getFullYear(),M=base.getMonth();
+function renderCalendar(S){const cd=S.events.map(x=>({label:x.name,d:new Date(x.date+"T00:00:00")}));const base=new Date(CONFIG.weddingISO);const Y=base.getFullYear(),M=base.getMonth();
  const marked=new Set(cd.filter(x=>x.d.getFullYear()===Y&&x.d.getMonth()===M).map(x=>x.d.getDate()));
  const first=(new Date(Y,M,1).getDay()+6)%7,days=new Date(Y,M+1,0).getDate();
  const heart='<svg viewBox="0 0 48 44"><path d="M24 41S3 28 3 14.5C3 7.5 8.5 3 14.5 3c4.3 0 7.6 2.4 9.5 5.6C25.9 5.4 29.2 3 33.5 3 39.5 3 45 7.5 45 14.5 45 28 24 41 24 41z" fill="#fde6ee" stroke="var(--primary)" stroke-width="2.2" stroke-linejoin="round"/></svg>';
@@ -46,14 +49,14 @@ function lunarText(dt){const[l,m,y,lp]=solar2lunar(dt.getDate(),dt.getMonth()+1,
  for(let i=0;i<first;i++)h+='<div class="dd"></div>';
  for(let d=1;d<=days;d++){const sun=(first+d-1)%7===6,hl=marked.has(d);h+=`<div class="dd${sun?" sun":""}${hl?" hl":""}">${hl?heart:""}<b>${d}</b></div>`}
  h+='</div><div class="callegend">'+cd.map(x=>`<span>${pad(x.d.getDate())}/${pad(x.d.getMonth()+1)} · ${x.label}</span>`).join("")+'</div>';
- document.getElementById("calendar").innerHTML=h})();
+ document.getElementById("calendar").innerHTML=h}
 
 
 /* Lưu vào Google Calendar */
-function gcal(e){const st=new Date(`${e.date}T${e.time}:00+07:00`),en=new Date(st.getTime()+3*3600e3);
+function gcal(e,S){const st=new Date(`${e.date}T${e.time}:00+07:00`),en=new Date(st.getTime()+3*3600e3);
   const f=x=>x.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(`${e.name} · ${CONFIG.namesShort}`)+
-    "&dates="+f(st)+"/"+f(en)+"&location="+encodeURIComponent(CONFIG[e.addrKey])+"&details="+encodeURIComponent("Thiệp mời nhà trai · "+CONFIG.namesShort)}
+    "&dates="+f(st)+"/"+f(en)+"&location="+encodeURIComponent(CONFIG[S.addrKey])+"&details="+encodeURIComponent("Thiệp mời cưới · "+CONFIG.namesShort+" · "+S.place)}
 
 
 /* Thanh thao tác nhanh: hiện sau khi lướt qua phần đầu */
@@ -61,12 +64,12 @@ const bar=$("#actionbar");let barOn=false,barTick=false;addEventListener("scroll
 
 /* Events */
 const months=["Tháng 01","Tháng 02","Tháng 03","Tháng 04","Tháng 05","Tháng 06","Tháng 07","Tháng 08","Tháng 09","Tháng 10","Tháng 11","Tháng 12"];
-$("#eventList").innerHTML=CONFIG.events.map(e=>{const ed=new Date(e.date+"T00:00:00");
-  return `<article class="event reveal"><div class="top"><small>${e.sub}</small><h3>${e.name}</h3></div>
+function renderEvents(S){$("#eventList").innerHTML=S.events.map(e=>{const ed=new Date(e.date+"T00:00:00");
+  return `<article class="event reveal in"><div class="top"><small>${e.sub}</small><h3>${e.name}</h3></div>
   <div class="body">
   <div class="time">${e.time}</div><div class="ev-date">${WEEKDAYS[ed.getDay()]}, ${pad(ed.getDate())}/${pad(ed.getMonth()+1)}/${ed.getFullYear()}</div><div class="lunar">${lunarText(ed)}</div><div class="welcome">${e.welcome}</div>
-  <div class="place"><b>${e.place}</b><span>${CONFIG[e.addrKey]}</span></div>
-  <div class="acts"><a class="btn sm ghost" target="_blank" rel="noopener" href="${gcal(e)}">Lưu vào lịch</a></div></div></article>`}).join("");
+  <div class="place"><b>${S.place}</b><span>${CONFIG[S.addrKey]}</span></div>
+  <div class="acts"><a class="btn sm ghost" target="_blank" rel="noopener" href="${gcal(e,S)}">Lưu vào lịch</a></div></div></article>`}).join("")}
 
 /* Gallery placeholders */
 const hs=[220,170,190,230,180,200];
@@ -75,10 +78,30 @@ $$("#gal .g").forEach(g=>g.onclick=()=>{$("#lbPhoto").innerHTML=g.querySelector(
 $("#lb").onclick=()=>$("#lb").classList.remove("open");
 
 /* Countdown */
-function tick(){if(document.hidden){setTimeout(tick,1000);return}let ms=d-new Date();
-  if(ms<=0){$("#cd").innerHTML='<div style="width:auto;padding:20px 30px"><b style="font-size:30px">Hôm nay là ngày hạnh phúc!</b></div>';return}
+let target=d;
+function tick(){if(document.hidden){setTimeout(tick,1000);return}let ms=target-new Date();
+  if(ms<=0){if(!$("#cdD"))return;$("#cd").innerHTML='<div style="width:auto;padding:20px 30px"><b style="font-size:30px">Hôm nay là ngày hạnh phúc!</b></div>';return}
   const s=Math.floor(ms/1000);$("#cdD").textContent=Math.floor(s/86400);$("#cdH").textContent=pad(Math.floor(s%86400/3600));
   $("#cdM").textContent=pad(Math.floor(s%3600/60));$("#cdS").textContent=pad(s%60);setTimeout(tick,1000)}
+
+/* ===== Chuyển bên: Nhà trai / Nhà gái ===== */
+let SIDE="trai";
+function applySide(k){SIDE=k;const S=CONFIG.sides[k],M=S.events[S.main],md=new Date(M.date+"T00:00:00");
+  const vals={who:S.who,mainName:M.name,mainTime:M.time,mainDate:`${pad(md.getDate())}/${pad(md.getMonth()+1)}/${md.getFullYear()}`,
+    contactLabel:S.contactLabel,phone:CONFIG[S.phoneKey],giftTitle:S.gift.title,giftWho:S.gift.who,bank:CONFIG[S.gift.bank],accName:CONFIG[S.gift.name],accNo:CONFIG[S.gift.no]};
+  $$("[data-s]").forEach(el=>{const v=vals[el.dataset.s];if(v!=null)el.textContent=v});
+  $$("[data-smap]").forEach(a=>a.href=mapUrl(S.addrKey));
+  renderEvents(S);renderCalendar(S);
+  $("#rEvent").innerHTML=S.events.map((e,i)=>`<option${i===S.main?" selected":""}>${e.name}</option>`).join("")+"<option>Cả hai</option>";
+  target=new Date(`${M.date}T${M.time}:00+07:00`);
+  $("#seg").dataset.side=k;$$("#seg button").forEach(b=>b.setAttribute("aria-selected",b.dataset.side===k));
+  try{const u=new URL(location.href);u.searchParams.set("nha",k);history.replaceState(null,"",u)}catch(e){}}
+function switchSide(k){if(k===SIDE)return;const body=$("#sideBody");body.classList.add("swapping");$("#seg").dataset.side=k;
+  setTimeout(()=>{applySide(k);body.classList.remove("swapping")},230)}
+$$("#seg button").forEach(b=>b.onclick=()=>switchSide(b.dataset.side));
+(function(){let k="trai";try{const q=new URLSearchParams(location.search).get("nha");if(q==="gai"||q==="trai")k=q;
+  const h=decodeURIComponent(location.hash.slice(1));if(h==="nha-gai")k="gai";if(h==="nha-trai")k="trai"}catch(e){}
+  applySide(k)})();
 tick();
 
 /* Reveal on scroll */
@@ -143,7 +166,7 @@ $("#giftBtn").onclick=()=>{const g=$("#gifts"),open=g.classList.toggle("open"),b
 /* Toast + copy */
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("Đã sao chép ♡")}catch(e){toast("Không sao chép được — bạn chép tay giúp nhé")}}
-$$("[data-copy]").forEach(b=>b.onclick=()=>copy(CONFIG[b.dataset.copy]));
+$("#copyAcc").onclick=()=>copy(CONFIG[CONFIG.sides[SIDE].gift.no]);
 
 /* Gift toggle */
 
@@ -152,7 +175,7 @@ $$("[data-copy]").forEach(b=>b.onclick=()=>copy(CONFIG[b.dataset.copy]));
 $$('input[name=att]').forEach(r=>r.onchange=()=>{const yes=$('input[name=att]:checked').value==="Có, tôi sẽ đến";$("#evField").style.display=$("#numField").style.display=yes?"":"none"});
 $("#rsvpForm").onsubmit=e=>{e.preventDefault();
   const yes=$('input[name=att]:checked').value==="Có, tôi sẽ đến";
-  const msg=`💌 Hồi âm thiệp mời nhà trai · ${CONFIG.namesShort}\nTên: ${$("#rName").value}\nTham dự: ${$('input[name=att]:checked').value}`+
+  const msg=`💌 Hồi âm thiệp cưới (${CONFIG.sides[SIDE].who}) · ${CONFIG.namesShort}\nTên: ${$("#rName").value}\nTham dự: ${$('input[name=att]:checked').value}`+
     (yes?`\nSự kiện: ${$("#rEvent").value}\nSố người: ${$("#rNum").value}`:"")+
     ($("#rMsg").value.trim()?`\nLời nhắn: ${$("#rMsg").value.trim()}`:"");
   $("#msgbox").textContent=msg;$("#rsvpForm").style.display="none";$("#rsvpDone").style.display="block";

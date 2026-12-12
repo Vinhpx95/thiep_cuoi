@@ -333,3 +333,17 @@ h2.display,.heading p,.invite-text p,.host-lead{text-wrap:balance}
 .actionbar{width:min(420px,calc(100% - 24px))}
 @media (min-width:560px){.sheet{margin:28px auto;border-radius:28px}}
 .seal .half>span.stamp svg{width:34px;height:34px;fill:none;stroke:#ffe3ea;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;opacity:.45;filter:drop-shadow(0 1px 0 #7a153080)}
+
+/* ===== Chuyển bên Nhà trai / Nhà gái ===== */
+.side-zone{position:relative}
+.side-intro{padding-bottom:8px!important}
+.side-intro .heading{margin-bottom:6px}
+.side-switch{position:sticky;top:10px;z-index:45;display:flex;justify-content:center;padding:6px 0 4px;pointer-events:none}
+.seg{pointer-events:auto;position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(300px,84%);padding:5px;border-radius:999px;background:#fffffffa;border:1px solid var(--border);box-shadow:0 10px 30px #a0405f2e}
+.seg button{position:relative;z-index:1;border:0;background:none;font:600 15px var(--body);padding:11px 8px;border-radius:999px;color:var(--muted);cursor:pointer;transition:color .35s;letter-spacing:.02em}
+.seg button[aria-selected="true"]{color:#fff}
+.seg .thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--primary);box-shadow:0 6px 16px #d0587e55;transition:transform .45s var(--ease)}
+.seg[data-side="gai"] .thumb{transform:translateX(100%)}
+.side-body{transition:opacity .23s ease}
+.side-body.swapping{opacity:0}
+.side-body>section:first-child{padding-top:44px}
