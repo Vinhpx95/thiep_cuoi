@@ -107,7 +107,12 @@
       <h2 class="display">Album của chúng mình</h2>
       <p>Mỗi khung hình là một mảnh nhỏ trong câu chuyện mà chúng mình luôn muốn nhớ.</p>
     </div>
-    <div class="gallery reveal" id="gal"></div>
+    <div class="slider reveal" id="slider" aria-roledescription="carousel" aria-label="Album ảnh">
+      <div class="track" id="gal"></div>
+      <button class="nav prev" type="button" aria-label="Ảnh trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="nav next" type="button" aria-label="Ảnh sau"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="slide-meta"><div class="dots" id="dots"></div><span class="count" id="slideCount"></span></div>
   </div>
 </section>
 <div class="lightbox" id="lb"><button aria-label="Đóng">×</button><div class="photo" id="lbPhoto"></div></div>

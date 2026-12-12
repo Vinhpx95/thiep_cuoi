@@ -71,10 +71,23 @@ function renderEvents(S){$("#eventList").innerHTML=S.events.map(e=>{const ed=new
   <div class="place"><b>${S.place}</b><span>${CONFIG[S.addrKey]}</span></div>
   <div class="acts"><a class="btn sm ghost" target="_blank" rel="noopener" href="${gcal(e,S)}">Lưu vào lịch</a></div></div></article>`}).join("")}
 
-/* Gallery placeholders */
-const hs=[220,170,190,230,180,200];
-$("#gal").innerHTML=hs.map((h,i)=>`<div class="g" data-i="${i}"><div class="photo" style="height:${h}px;background:linear-gradient(${120+i*25}deg,#fde2eb,#fbeee6)"><div><div class="mono" style="font-size:36px">♡</div><div class="hint">Ảnh ${pad(i+1)}</div></div></div></div>`).join("");
-$$("#gal .g").forEach(g=>g.onclick=()=>{$("#lbPhoto").innerHTML=g.querySelector(".photo").innerHTML;$("#lb").classList.add("open")});
+/* Album dạng slide: vuốt ngang, có nút, chấm và tự chạy */
+const ALBUM=6;
+$("#gal").innerHTML=Array.from({length:ALBUM},(_,i)=>`<figure class="slide" data-i="${i}" role="group" aria-label="Ảnh ${i+1} / ${ALBUM}"><div class="photo" style="background:linear-gradient(${120+i*25}deg,#fde2eb,#fbeee6)"><div><div class="mono" style="font-size:40px">♡</div><div class="hint">Ảnh ${pad(i+1)}</div></div></div></figure>`).join("");
+$("#dots").innerHTML=Array.from({length:ALBUM},(_,i)=>`<button type="button" aria-label="Tới ảnh ${i+1}" data-i="${i}"></button>`).join("");
+const track=$("#gal"),slides=$$("#gal .slide");let cur=0,autoT=null;
+function goTo(i,smooth=true){cur=(i+ALBUM)%ALBUM;const sl=slides[cur];track.scrollTo({left:sl.offsetLeft-(track.clientWidth-sl.clientWidth)/2,behavior:smooth?"smooth":"auto"})}
+function markActive(){const mid=track.scrollLeft+track.clientWidth/2;let best=0,bd=1e9;slides.forEach((sl,i)=>{const c=sl.offsetLeft+sl.clientWidth/2,dd=Math.abs(c-mid);if(dd<bd){bd=dd;best=i}});
+  cur=best;slides.forEach((sl,i)=>sl.classList.toggle("active",i===best));$$("#dots button").forEach((b,i)=>b.classList.toggle("on",i===best));$("#slideCount").textContent=`${pad(best+1)} / ${pad(ALBUM)}`}
+let scT=null;track.addEventListener("scroll",()=>{if(scT)return;scT=requestAnimationFrame(()=>{scT=null;markActive()})},{passive:true});
+$("#slider .prev").onclick=()=>{stopAuto();goTo(cur-1)};$("#slider .next").onclick=()=>{stopAuto();goTo(cur+1)};
+$$("#dots button").forEach(b=>b.onclick=()=>{stopAuto();goTo(+b.dataset.i)});
+function startAuto(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;stopAuto();autoT=setInterval(()=>{if(!document.hidden)goTo(cur+1)},4500)}
+function stopAuto(){clearInterval(autoT);autoT=null}
+["pointerdown","touchstart","wheel"].forEach(ev=>track.addEventListener(ev,stopAuto,{passive:true}));
+new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?(autoT||startAuto()):stopAuto()),{threshold:.4}).observe($("#slider"));
+markActive();
+slides.forEach(g=>g.onclick=()=>{if(+g.dataset.i!==cur){stopAuto();goTo(+g.dataset.i);return}$("#lbPhoto").innerHTML=g.querySelector(".photo").innerHTML;$("#lb").classList.add("open")});
 $("#lb").onclick=()=>$("#lb").classList.remove("open");
 
 /* Countdown */
