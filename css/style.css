@@ -371,3 +371,11 @@ h2.display,.heading p,.invite-text p,.host-lead{text-wrap:balance}
 .lb-nav svg{width:20px;height:20px;fill:none;stroke:var(--primary);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lb-prev{left:max(10px,calc(50vw - 300px))}.lb-next{right:max(10px,calc(50vw - 300px))}
 .lb-count{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:13px;letter-spacing:.25em;opacity:.85}
+
+/* ===== Hình minh hoạ cô dâu chú rể ===== */
+.art-scene,.art-couple{display:block;width:100%;height:100%}
+.pg-art{background:linear-gradient(160deg,#fde6ee,#fbeee6);border-radius:4px}
+.frame.frame-art{aspect-ratio:4/5}
+.art-bg{width:100%;height:100%;border-radius:2px;overflow:hidden;background:linear-gradient(160deg,#fde6ee,#fbeee6)}
+.thanks-art{width:min(200px,52cqi);margin:18px auto 0}
+.thanks-art .art-couple{height:auto}
